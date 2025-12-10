@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiyaGi - Главная</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== ОСНОВНЫЕ СТИЛИ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(30, 64, 175, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== НАВИГАЦИЯ ===== */
+        .navbar {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 1.2rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Arial', sans-serif;
+            font-size: 1.8rem;
+            color: #60a5fa;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #60a5fa;
+            background: rgba(96, 165, 250, 0.1);
+        }
+
+        .nav-link.active {
+            color: #60a5fa;
+            background: rgba(96, 165, 250, 0.15);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #60a5fa;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link.active::after {
+            width: 80%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #60a5fa;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ===== ГЛАВНЫЙ КОНТЕНТ ===== */
+        main {
+            margin-top: 100px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 2rem 0;
+            color: #f8fafc;
+            font-weight: 300;
+        }
+
+        .page-title strong {
+            color: #60a5fa;
+            font-weight: 600;
+        }
+
+        .content-box {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .content-box:hover {
+            border-color: rgba(96, 165, 250, 0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ===== КАРТОЧКИ ===== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            background: rgba(96, 165, 250, 0.05);
+            border-color: rgba(96, 165, 250, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* ===== ТАБЛИЦЫ И СПИСКИ ===== */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        .info-table tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .info-table tr:hover {
+            background: rgba(96, 165, 250, 0.05);
+        }
+
+        .info-table td {
+            padding: 1rem;
+            font-size: 1rem;
+        }
+
+        .info-table td:first-child {
+            color: #60a5fa;
+            font-weight: 500;
+            width: 40%;
+        }
+
+        /* ===== ТАЙМЛАЙН ===== */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: rgba(96, 165, 250, 0.3);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+            padding-left: 1.5rem;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.5s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -0.5rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: #60a5fa;
+            border-radius: 50%;
+        }
+
+        .timeline-year {
+            color: #60a5fa;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ===== КНОПКИ ===== */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background: #60a5fa;
+            color: #0f172a;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #3b82f6;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+        }
+
+        .btn-download {
+            background: transparent;
+            color: #60a5fa;
+            border: 1px solid #60a5fa;
+            padding: 0.5rem 1.2rem;
+            font-size: 0.9rem;
+            margin-left: 0.5rem;
+        }
+
+        .btn-download:hover {
+            background: rgba(96, 165, 250, 0.1);
+        }
+
+        /* ===== ДИСКОГРАФИЯ ===== */
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .album-card {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .album-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(96, 165, 250, 0.3);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .album-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.5s ease;
+        }
+
+        .album-card:hover .album-image {
+            transform: scale(1.03);
+        }
+
+        .album-content {
+            padding: 1.5rem;
+        }
+
+        .album-year {
+            color: #60a5fa;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .album-title {
+            color: #f8fafc;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .album-type {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .album-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        /* ===== ИСТОЧНИКИ ===== */
+        .sources-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .source-item {
+            padding: 1.2rem;
+            margin: 0.8rem 0;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 8px;
+            border-left: 3px solid #60a5fa;
+            transition: all 0.3s ease;
+        }
+
+        .source-item:hover {
+            background: rgba(96, 165, 250, 0.05);
+            transform: translateX(5px);
+        }
+
+        .source-item a {
+            color: #93c5fd;
+            text-decoration: none;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .source-item a:hover {
+            color: #60a5fa;
+            text-decoration: underline;
+        }
+
+        /* ===== ФУТЕР ===== */
+        .footer {
+            background: rgba(15, 23, 42, 0.95);
+            margin-top: 4rem;
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-top: 2rem;
+            font-family: Arial, sans-serif;
+        }
+
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 992px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .content-box {
+                padding: 2rem;
+            }
+            
+            .album-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: rgba(15, 23, 42, 0.98);
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 1rem;
+                backdrop-filter: blur(10px);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-link {
+                width: 100%;
+                text-align: center;
+                padding: 1rem;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .page-title {
+                font-size: 1.8rem;
+                margin: 1.5rem 0;
+            }
+            
+            .content-box {
+                padding: 1.5rem;
+                margin: 1.5rem 0;
+            }
+            
+            .card-grid,
+            .album-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-table td {
+                padding: 0.8rem;
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .page-title {
+                font-size: 1.5rem;
+            }
+            
+            .content-box {
+                padding: 1.2rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.5rem;
+            }
+            
+            .album-image {
+                height: 200px;
+            }
+        }
+
+        /* ===== СПЕЦИАЛЬНЫЕ ЭФФЕКТЫ ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== ПЛАВНЫЙ СКРОЛЛ ===== */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        /* ===== ИЗОБРАЖЕНИЯ ===== */
+        .main-image {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.5s ease;
+        }
+
+        .main-image:hover {
+            transform: scale(1.01);
+        }
+
+        /* ===== РАЗДЕЛИТЕЛИ ===== */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(96, 165, 250, 0.3), transparent);
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">MIYAGI</div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active"><i class="fas fa-home"></i> Главная</a>
+                <a href="#info" class="nav-link"><i class="fas fa-info-circle"></i> Общая информация</a>
+                <a href="#history" class="nav-link"><i class="fas fa-history"></i> История</a>
+                <a href="#disc" class="nav-link"><i class="fas fa-compact-disc"></i> Дискография</a>
+                <a href="#sources" class="nav-link"><i class="fas fa-link"></i> Источники</a>
+            </div>
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="container">
+        <!-- Главная -->
+        <section id="home" class="page-section">
+            <h1 class="page-title fade-in">
+                Добро пожаловать на сайт,<br>
+                посвященный музыкальному проекту <strong>«MiyaGi»</strong>
+            </h1>
+            
+            <div class="content-box fade-in">
+                <div style="text-align: center; margin: 2rem 0;">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzQBFIkOg3vFPvIaqLCB9u-Pw_3Gyu-5wu2IPWiN9A6VXcTlLfN7N2sFKS&s=10" 
+                         alt="MiyaGi" 
+                         class="main-image"
+                         style="max-width: 500px; width: 100%;">
+                </div>
+                
+                <div style="font-size: 1.1rem; line-height: 1.8;">
+                    <p style="margin-bottom: 1.5rem;">
+                        <strong style="color: #60a5fa;">MiyaGi (Азамат Кудзаев)</strong> — один из самых ярких представителей современной российской музыкальной сцены. На нашем сайте вы найдете историю творческого пути, биографию артиста, <em style="color: #93c5fd;">дискографию и фильмографию</em>.
+                    </p>
+                    
+                    <p style="margin-bottom: 1.5rem;">
+                        Мы предлагаем вашему вниманию только достоверную информацию, собранную из проверенных источников.
+                    </p>
+                    
+                    <div style="background: rgba(96, 165, 250, 0.05); padding: 1.5rem; border-radius: 8px; border-left: 3px solid #60a5fa; margin: 1.5rem 0;">
+                        <i class="fas fa-info-circle" style="color: #60a5fa; margin-right: 1rem;"></i>
+                        <span>Это учебный сайт демонстрационного содержания. Его цель - отработка технологии разметки гипертекстовых документов с помощью языка HTML. Более полную информацию о MiyaGi вы найдете на других сайтах. Приносим свои извинения.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Общая информация -->
+        <section id="info" class="page-section" style="padding-top: 2rem;">
+            <h2 class="page-title fade-in">Общая информация</h2>
+            
+            <div class="content-box fade-in">
+                <table class="info-table">
+                    <tr>
+                        <td>Настоящее имя</td>
+                        <td>Азамат Кудзаев</td>
+                    </tr>
+                    <tr>
+                        <td>Псевдоним</td>
+                        <td>MiyaGi</td>
+                    </tr>
+                    <tr>
+                        <td>Страна</td>
+                        <td>Россия (г. Владикавказ)</td>
+                    </tr>
+                    <tr>
+                        <td>Годы активности</td>
+                        <td>2015-настоящее время</td>
+                    </tr>
+                    <tr>
+                        <td>Жанры</td>
+                        <td>Хип-хоп, рэп, R&B, регги</td>
+                    </tr>
+                </table>
+                
+                <div style="margin: 2rem 0;">
+                    <h3 style="color: #60a5fa; font-size: 1.4rem; margin-bottom: 1rem;">Участники проектов:</h3>
+                    <div class="card-grid">
+                        <div class="card fade-in">
+                            <h4 style="color: #60a5fa; margin-bottom: 0.8rem;">MiyaGi (Азамат Кудзаев)</h4>
+                            <p>Вокал, автор текстов</p>
+                        </div>
+                        <div class="card fade-in">
+                            <h4 style="color: #60a5fa; margin-bottom: 0.8rem;">Эндшпиль (Сослан Бурнацев)</h4>
+                            <p>Вокал, автор текстов (в дуэте)</p>
+                        </div>
+                        <div class="card fade-in">
+                            <h4 style="color: #60a5fa; margin-bottom: 0.8rem;">Туманов</h4>
+                            <p>Продюсер, звукорежиссер</p>
+                        </div>
+                        <div class="card fade-in">
+                            <h4 style="color: #60a5fa; margin-bottom: 0.8rem;">Captain</h4>
+                            <p>Битмейкер</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 2rem;">
+                    <h3 style="color: #60a5fa; font-size: 1.4rem; margin-bottom: 1rem;">Основные музыкальные проекты:</h3>
+                    <div class="card-grid">
+                        <div class="card fade-in">
+                            <h4 style="color: #60a5fa; margin-bottom: 0.8rem;">MiyaGi & Эндшпиль</h4>
+                            <p>Основной дуэт</p>
+                        </div>
+                        <div class="card fade-in">
+                            <h4 style="color: #60a5fa; margin-bottom: 0.8rem;">MiyaGi</h4>
+                            <p>Сольное творчество</p>
+                        </div>
+                        <div class="card fade-in">
+                            <h4 style="color: #60a5fa; margin-bottom: 0.8rem;">Hajime Records</h4>
+                            <p>Лейбл</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem; padding: 1.2rem; background: rgba(96, 165, 250, 0.05); border-radius: 8px;">
+                    <p style="color: #60a5fa; font-weight: 500;">
+                        <i class="fas fa-music" style="margin-right: 0.8rem;"></i>
+                        Артист продолжает активную творческую деятельность и регулярно выпускает новый материал.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- История -->
+        <section id="history" class="page-section" style="padding-top: 2rem;">
+            <h2 class="page-title fade-in">История творческого пути</h2>
+            
+            <div class="content-box fade-in">
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="color: #93c5fd; font-size: 1.3rem; margin-bottom: 1rem;">Содержание</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1rem;">
+                        <a href="#c1" class="btn" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Ранние годы</a>
+                        <a href="#c2" class="btn" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Начало карьеры</a>
+                        <a href="#c3" class="btn" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Дуэт с Эндшпилем</a>
+                        <a href="#c4" class="btn" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Первый успех</a>
+                        <a href="#c5" class="btn" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Сольное творчество</a>
+                        <a href="#c6" class="btn" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Текущая деятельность</a>
+                    </div>
+                </div>
+                
+                <div class="timeline">
+                    <div id="c1" class="timeline-item">
+                        <div class="timeline-year">РАННИЕ ГОДЫ (ДО 2015)</div>
+                        <p>Азамат Кудзаев родился 13 ноября 1990 года во Владикавказе. С детства увлекался музыкой, особенно хип-хоп культурой. Начинал свой творческий путь с уличных баттлов и местных хип-хоп мероприятий. Псевдоним "MiyaGi" был взят в честь мастера мистера Мияги из фильма "Парень-каратист".</p>
+                    </div>
+                    
+                    <div id="c2" class="timeline-item">
+                        <div class="timeline-year">НАЧАЛО КАРЬЕРЫ (2015)</div>
+                        <p>В 2015 году MiyaGi начинает активно заниматься музыкой. Первые треки записываются в домашних условиях. В этом же году происходит знакомство с Эндшпилем (Сосланом Бурнацевым), которое перерастает в творческий союз.</p>
+                    </div>
+                    
+                    <div id="c3" class="timeline-item">
+                        <div class="timeline-year">ДУЭТ С ЭНДШПИЛЕМ (2016-2020)</div>
+                        <p>С 2016 года дуэт MiyaGi & Эндшпиль начинает активно выпускать музыку. Их первый совместный трек быстро набирает популярность. В 2017 году выходит дебютный альбом "Hajime 1", который становится прорывом в карьере артистов.</p>
+                    </div>
+                    
+                    <div id="c4" class="timeline-item">
+                        <div class="timeline-year">ПЕРВЫЙ УСПЕХ (2017-2018)</div>
+                        <p>Альбомы "Hajime 1" и "Hajime 2" получают широкое признание аудитории. Треки "I Got Love", "Райзан" и "Captain" становятся хитами. Дуэт начинает активно гастролировать по странам СНГ.</p>
+                    </div>
+                    
+                    <div id="c5" class="timeline-item">
+                        <div class="timeline-year">СОЛЬНОЕ ТВОРЧЕСТВО (2020-2022)</div>
+                        <p>В 2020 году MiyaGi начинает сольную карьеру параллельно с работой в дуэте. Выпускает несколько успешных сольных треков и мини-альбомов. В 2021 году выходит альбом "Buster Keaton".</p>
+                    </div>
+                    
+                    <div id="c6" class="timeline-item">
+                        <div class="timeline-year">ТЕКУЩАЯ ДЕЯТЕЛЬНОСТЬ (2023-НАСТОЯЩЕЕ ВРЕМЯ)</div>
+                        <p>MiyaGi продолжает активную творческую деятельность, выпускает новые треки, сотрудничает с другими артистами. В 2023 году выходит альбом "Yamakasi", который получает положительные отзывы критиков и поклонников.</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="#home" class="btn">
+                        <i class="fas fa-arrow-up"></i> Наверх
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Дискография -->
+        <section id="disc" class="page-section" style="padding-top: 2rem;">
+            <h2 class="page-title fade-in">Дискография</h2>
+            
+            <div class="content-box fade-in">
+                <h3 style="color: #60a5fa; font-size: 1.4rem; margin-bottom: 1.5rem;">Совместные альбомы с Эндшпилем:</h3>
+                
+                <div class="album-grid">
+                    <!-- Hajime 1 -->
+                    <div class="album-card fade-in">
+                        <img src="https://images.genius.com/77a3e7c2f5dd3d2dfb2d06c1a99e5ae3.1000x1000x1.jpg" 
+                             alt="Hajime 1" 
+                             class="album-image">
+                        <div class="album-content">
+                            <div class="album-year">2017</div>
+                            <h4 class="album-title">Hajime 1</h4>
+                            <p class="album-type">Студийный альбом</p>
+                            <div class="album-actions">
+                                <a href="https://example.com/miyagi-hajime1.mp3" class="btn-download">
+                                    <i class="fas fa-download"></i> Скачать
+                                </a>
+                                <span style="color: #94a3b8; font-size: 0.85rem;">
+                                    <i class="fas fa-music"></i> 12 треков
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hajime 2 -->
+                    <div class="album-card fade-in">
+                        <img src="https://images.genius.com/567e0db4901a9d99f5be9e0e322ec7f2.1000x1000x1.jpg" 
+                             alt="Hajime 2" 
+                             class="album-image">
+                        <div class="album-content">
+                            <div class="album-year">2018</div>
+                            <h4 class="album-title">Hajime 2</h4>
+                            <p class="album-type">Студийный альбом</p>
+                            <div class="album-actions">
+                                <span style="color: #60a5fa; font-size: 0.9rem;">
+                                    <i class="fas fa-headphones"></i> Стриминг
+                                </span>
+                                <span style="color: #94a3b8; font-size: 0.85rem;">
+                                    <i class="fas fa-music"></i> 15 треков
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hajime 3 -->
+                    <div class="album-card fade-in">
+                        <img src="https://images.genius.com/30c333bd24c164e3a63b471f8e51ca91.1000x1000x1.jpg" 
+                             alt="Hajime 3" 
+                             class="album-image">
+                        <div class="album-content">
+                            <div class="album-year">2019</div>
+                            <h4 class="album-title">Hajime 3</h4>
+                            <p class="album-type">Студийный альбом</p>
+                            <div class="album-actions">
+                                <a href="https://example.com/miyagi-hajime3.mp3" class="btn-download">
+                                    <i class="fas fa-download"></i> Скачать
+                                </a>
+                                <span style="color: #94a3b8; font-size: 0.85rem;">
+                                    <i class="fas fa-music"></i> 14 треков
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 style="color: #60a5fa; font-size: 1.4rem; margin: 2.5rem 0 1.5rem;">Сольные альбомы:</h3>
+                
+                <div class="album-grid">
+                    <!-- Buster Keaton -->
+                    <div class="album-card fade-in">
+                        <img src="https://images.genius.com/26f66d9eea8a8d1b774a9f5b67bbee4f.1000x1000x1.jpg" 
+                             alt="Buster Keaton" 
+                             class="album-image">
+                        <div class="album-content">
+                            <div class="album-year">2021</div>
+                            <h4 class="album-title">Buster Keaton</h4>
+                            <p class="album-type">Студийный альбом</p>
+                            <div class="album-actions">
+                                <a href="https://example.com/miyagi-busterkeaton.mp3" class="btn-download">
+                                    <i class="fas fa-download"></i> Скачать
+                                </a>
+                                <span style="color: #94a3b8; font-size: 0.85rem;">
+                                    <i class="fas fa-music"></i> 10 треков
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Yamakasi -->
+                    <div class="album-card fade-in">
+                        <img src="https://images.genius.com/4cc17a4d0612000dddd7de03b0b63c4d.1000x1000x1.jpg" 
+                             alt="Yamakasi" 
+                             class="album-image">
+                        <div class="album-content">
+                            <div class="album-year">2022</div>
+                            <h4 class="album-title">Yamakasi</h4>
+                            <p class="album-type">Студийный альбом</p>
+                            <div class="album-actions">
+                                <span style="color: #60a5fa; font-size: 0.9rem;">
+                                    <i class="fas fa-headphones"></i> Стриминг
+                                </span>
+                                <span style="color: #94a3b8; font-size: 0.85rem;">
+                                    <i class="fas fa-music"></i> 11 треков
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Там ревели горы (EP) -->
+                    <div class="album-card fade-in">
+                        <img src="https://images.genius.com/3dd1da87b6d2f223f7af0bf5250a6c39.1000x1000x1.jpg" 
+                             alt="Там ревели горы" 
+                             class="album-image">
+                        <div class="album-content">
+                            <div class="album-year">2020</div>
+                            <h4 class="album-title">Там ревели горы</h4>
+                            <p class="album-type">Мини-альбом (EP)</p>
+                            <div class="album-actions">
+                                <span style="color: #60a5fa; font-size: 0.9rem;">
+                                    <i class="fas fa-headphones"></i> Стриминг
+                                </span>
+                                <span style="color: #94a3b8; font-size: 0.85rem;">
+                                    <i class="fas fa-music"></i> 6 треков
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 style="color: #60a5fa; font-size: 1.4rem; margin: 2.5rem 0 1.5rem;">Популярные синглы:</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                    <div class="card fade-in">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <img src="https://images.genius.com/8ea4a90c8d0f1e3e8dc8433a6a20440a.1000x1000x1.jpg" 
+                                 alt="I Got Love" 
+                                 style="width: 60px; height: 60px; border-radius: 8px; object-fit: cover;">
+                            <div>
+                                <div style="color: #60a5fa; font-weight: 600;">I Got Love</div>
+                                <div style="color: #94a3b8; font-size: 0.9rem;">2017 • Сингл</div>
+                            </div>
+                        </div>
+                        <a href="https://example.com/miyagi-igotlove.mp3" class="btn-download" style="width: 100%; text-align: center;">
+                            <i class="fas fa-download"></i> Скачать
+                        </a>
+                    </div>
+                    
+                    <div class="card fade-in">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <img src="https://images.genius.com/bbd550c31988eab0aa300196b5840437.1000x1000x1.jpg" 
+                                 alt="Райзан" 
+                                 style="width: 60px; height: 60px; border-radius: 8px; object-fit: cover;">
+                            <div>
+                                <div style="color: #60a5fa; font-weight: 600;">Райзан</div>
+                                <div style="color: #94a3b8; font-size: 0.9rem;">2018 • Сингл</div>
+                            </div>
+                        </div>
+                        <a href="https://example.com/miyagi-raizan.mp3" class="btn-download" style="width: 100%; text-align: center;">
+                            <i class="fas fa-download"></i> Скачать
+                        </a>
+                    </div>
+                    
+                    <div class="card fade-in">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <img src="https://images.genius.com/fc4b267a9b6678d5b09af6d01ea9b55b.1000x1000x1.jpg" 
+                                 alt="Angel" 
+                                 style="width: 60px; height: 60px; border-radius: 8px; object-fit: cover;">
+                            <div>
+                                <div style="color: #60a5fa; font-weight: 600;">Angel</div>
+                                <div style="color: #94a3b8; font-size: 0.9rem;">2020 • Сингл</div>
+                            </div>
+                        </div>
+                        <a href="https://example.com/miyagi-angel.mp3" class="btn-download" style="width: 100%; text-align: center;">
+                            <i class="fas fa-download"></i> Скачать
+                        </a>
+                    </div>
+                    
+                    <div class="card fade-in">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <img src="https://images.genius.com/ddd3c80b79c4663b40e79dd82df5a3ec.1000x1000x1.jpg" 
+                                 alt="Последний поэт" 
+                                 style="width: 60px; height: 60px; border-radius: 8px; object-fit: cover;">
+                            <div>
+                                <div style="color: #60a5fa; font-weight: 600;">Последний поэт</div>
+                                <div style="color: #94a3b8; font-size: 0.9rem;">2023 • Сингл</div>
+                            </div>
+                        </div>
+                        <a href="https://example.com/miyagi-posledniy-poet.mp3" class="btn-download" style="width: 100%; text-align: center;">
+                            <i class="fas fa-download"></i> Скачать
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Источники -->
+        <section id="sources" class="page-section" style="padding-top: 2rem;">
+            <h2 class="page-title fade-in">Источники</h2>
+            
+            <div class="content-box fade-in">
+                <ul class="sources-list">
+                    <li class="source-item fade-in">
+                        <a href="http://html.manual.ru/">
+                            <i class="fas fa-external-link-alt"></i>
+                            Городулин В. HTML справочник [Электронный ресурс]: перс. сайт. Москва, 2008.
+                        </a>
+                    </li>
+                    <li class="source-item fade-in">
+                        <div>
+                            <i class="fas fa-book"></i>
+                            Комолова Н.В. Самоучитель HTML. – СПб.: Питер, 2009. – 272 с.: ил.
+                        </div>
+                    </li>
+                    <li class="source-item fade-in">
+                        <a href="http://ru.wikipedia.org">
+                            <i class="fab fa-wikipedia-w"></i>
+                            ВикипедиЯ. Свободная энциклопедия [Электронный ресурс]: офиц. сайт.
+                        </a>
+                    </li>
+                    <li class="source-item fade-in">
+                        <a href="https://genius.com/artists/Miyagi">
+                            <i class="fas fa-music"></i>
+                            Genius - тексты песен MiyaGi
+                        </a>
+                    </li>
+                    <li class="source-item fade-in">
+                        <a href="https://www.youtube.com/c/MIYAGIofficial">
+                            <i class="fab fa-youtube"></i>
+                            Официальный YouTube-канал
+                        </a>
+                    </li>
+                    <li class="source-item fade-in">
+                        <a href="https://vk.com/miyagioff">
+                            <i class="fab fa-vk"></i>
+                            Официальная страница ВКонтакте
+                        </a>
+                    </li>
+                    <li class="source-item fade-in">
+                        <a href="https://music.yandex.ru/artist/4119937">
+                            <i class="fas fa-headphones"></i>
+                            Яндекс.Музыка - MiyaGi
+                        </a>
+                    </li>
+                    <li class="source-item fade-in">
+                        <a href="https://www.instagram.com/m1yag1/">
+                            <i class="fab fa-instagram"></i>
+                            Официальный Instagram
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="logo" style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #93c5fd;">MIYAGI</div>
+            <p style="color: rgba(255, 255, 255, 0.7); max-width: 600px; margin: 0 auto 1.5rem; line-height: 1.6;">
+                Учебный проект по веб-разработке. Вся информация представлена в образовательных целях.
+                Настоящий сайт создан для отработки технологий HTML, CSS и JavaScript.
+            </p>
+            <div class="copyright">
+                <i class="far fa-copyright" style="margin-right: 0.5rem;"></i> 
+                2024 Все права защищены. Учебный проект.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Мобильное меню
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            
+            if (menuToggle) {
+                menuToggle.addEventListener('click', function() {
+                    navLinks.classList.toggle('active');
+                });
+            }
+            
+            // Закрытие меню при клике на ссылку
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                });
+            });
+            
+            // Анимация появления элементов при скролле
+            function checkVisibility() {
+                const elements = document.querySelectorAll('.fade-in, .timeline-item');
+                
+                elements.forEach(element => {
+                    const rect = element.getBoundingClientRect();
+                    const windowHeight = window.innerHeight;
+                    
+                    if (rect.top <= windowHeight - 100) {
+                        element.classList.add('visible');
+                    }
+                });
+            }
+            
+            // Проверяем видимость элементов
+            window.addEventListener('scroll', checkVisibility);
+            window.addEventListener('load', checkVisibility);
+            
+            // Плавная прокрутка для якорных ссылок
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        // Обновляем активную ссылку в навигации
+                        document.querySelectorAll('.nav-link').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        
+                        const activeLink = document.querySelector(`a[href="${targetId}"]`);
+                        if (activeLink) activeLink.classList.add('active');
+                        
+                        // Плавная прокрутка
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Изменение стиля навигации при скролле
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 20) {
+                    navbar.style.background = 'rgba(15, 23, 42, 0.98)';
+                    navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.2)';
+                } else {
+                    navbar.style.background = 'rgba(15, 23, 42, 0.95)';
+                    navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+                }
+            });
+            
+            // Предзагрузка изображений для альбомов
+            function preloadAlbumImages() {
+                const albumImages = [
+                    'https://images.genius.com/77a3e7c2f5dd3d2dfb2d06c1a99e5ae3.1000x1000x1.jpg',
+                    'https://images.genius.com/567e0db4901a9d99f5be9e0e322ec7f2.1000x1000x1.jpg',
+                    'https://images.genius.com/30c333bd24c164e3a63b471f8e51ca91.1000x1000x1.jpg',
+                    'https://images.genius.com/26f66d9eea8a8d1b774a9f5b67bbee4f.1000x1000x1.jpg',
+                    'https://images.genius.com/4cc17a4d0612000dddd7de03b0b63c4d.1000x1000x1.jpg',
+                    'https://images.genius.com/3dd1da87b6d2f223f7af0bf5250a6c39.1000x1000x1.jpg',
+                    'https://images.genius.com/8ea4a90c8d0f1e3e8dc8433a6a20440a.1000x1000x1.jpg',
+                    'https://images.genius.com/bbd550c31988eab0aa300196b5840437.1000x1000x1.jpg',
+                    'https://images.genius.com/fc4b267a9b6678d5b09af6d01ea9b55b.1000x1000x1.jpg',
+                    'https://images.genius.com/ddd3c80b79c4663b40e79dd82df5a3ec.1000x1000x1.jpg'
+                ];
+                
+                albumImages.forEach(src => {
+                    const img = new Image();
+                    img.src = src;
+                });
+            }
+            
+            // Предзагрузка главного изображения
+            function preloadMainImage() {
+                const img = new Image();
+                img.src = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzQBFIkOg3vFPvIaqLCB9u-Pw_3Gyu-5wu2IPWiN9A6VXcTlLfN7N2sFKS&s=10';
+            }
+            
+            // Запускаем предзагрузку при загрузке страницы
+            window.addEventListener('load', function() {
+                preloadMainImage();
+                preloadAlbumImages();
+                document.body.style.opacity = '1';
+            });
+        });
+    </script>
+</body>
+</html>
